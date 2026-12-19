@@ -86,7 +86,7 @@ export function Sidebar({
               suffix={p.unit}
               onChange={(overlap) => onUpdateParams("fixed", { overlap })}
             />
-            <div className="space-y-2 pt-1 border-t border-[#1F2028]">
+            <div className="space-y-2 pt-1 border-t border-[#252936]">
               <SwitchRow
                 label="Respect Word Boundaries"
                 checked={p.respect_word_boundaries}
@@ -159,7 +159,7 @@ export function Sidebar({
               hint={`Derived overlap: ${overlapPct}% (${Math.max(0, p.window_size - p.stride)} ${p.unit})`}
               onChange={(stride) => onUpdateParams("sliding", { stride })}
             />
-            <div className="pt-1 border-t border-[#1F2028]">
+            <div className="pt-1 border-t border-[#252936]">
               <SwitchRow
                 label="Align to Word Boundaries"
                 checked={p.align_word_boundaries}
@@ -208,7 +208,7 @@ export function Sidebar({
               suffix="tok"
               onChange={(overlap) => onUpdateParams("token", { overlap })}
             />
-            <div className="pt-1 border-t border-[#1F2028]">
+            <div className="pt-1 border-t border-[#252936]">
               <SwitchRow
                 label="Strip Newlines"
                 checked={p.strip_newlines}
@@ -264,7 +264,7 @@ export function Sidebar({
                 onUpdateParams("sentence", { min_sentence_length })
               }
             />
-            <div className="space-y-3 pt-1 border-t border-[#1F2028]">
+            <div className="space-y-3 pt-1 border-t border-[#252936]">
               <SwitchRow
                 label="Max Chunk Size Cap"
                 checked={p.use_max_chars}
@@ -341,7 +341,7 @@ export function Sidebar({
                 onUpdateParams("recursive", { keep_separator })
               }
             />
-            <div className="pt-1 border-t border-[#1F2028]">
+            <div className="pt-1 border-t border-[#252936]">
               <SeparatorChips
                 separators={p.separators}
                 onChange={(separators) =>
@@ -369,7 +369,7 @@ export function Sidebar({
                 onUpdateParams("document", { split_level })
               }
             />
-            <div className="space-y-3 pt-1 border-t border-[#1F2028]">
+            <div className="space-y-3 pt-1 border-t border-[#252936]">
               <SwitchRow
                 label="Max Section Size Fallback"
                 checked={p.use_max_section_size}
@@ -473,7 +473,7 @@ export function Sidebar({
                 onUpdateParams("hierarchical", { child_overlap })
               }
             />
-            <div className="pt-1 border-t border-[#1F2028]">
+            <div className="pt-1 border-t border-[#252936]">
               <PillToggle
                 label="Display Mode"
                 value={p.display_mode}
@@ -592,7 +592,7 @@ export function Sidebar({
                 onUpdateParams("semantic", { max_chunk_size })
               }
             />
-            <div className="pt-1 border-t border-[#1F2028]">
+            <div className="pt-1 border-t border-[#252936]">
               <SwitchRow
                 label="Show Boundary Similarity Scores"
                 checked={p.show_boundary_similarity}
@@ -613,22 +613,22 @@ export function Sidebar({
     metrics.overlap_ratio > 0;
 
   return (
-    <aside className="w-[310px] shrink-0 border-r border-[#1F2028] bg-[#0F1014] flex flex-col h-full overflow-hidden">
+    <aside className="w-[330px] shrink-0 border-r border-[#252936] bg-[#161922] flex flex-col h-full overflow-hidden">
       {/* Scrollable controls area */}
-      <div className="flex-1 overflow-y-auto px-4 py-4 space-y-5">
+      <div className="flex-1 overflow-y-auto px-5 py-5 space-y-5">
         {/* Strategy Selector */}
-        <div className="space-y-2">
+        <div className="space-y-2.5">
           <div className="flex items-center justify-between">
             <label
               htmlFor="strategy-select"
-              className="text-[11px] font-medium uppercase tracking-wider text-[#5E606E]"
+              className="text-[11px] font-semibold uppercase tracking-wider text-[#8E96AB]"
             >
               Strategy
             </label>
             <button
               type="button"
               onClick={onResetDefaults}
-              className="inline-flex items-center gap-1 text-[11px] text-[#5E606E] hover:text-[#F4F4F5] transition-colors"
+              className="inline-flex items-center gap-1.5 text-[11px] text-[#9CA3B8] hover:text-[#F8FAFC] transition-colors"
             >
               <RotateCcw className="h-3 w-3" />
               <span>Reset defaults</span>
@@ -640,42 +640,42 @@ export function Sidebar({
               id="strategy-select"
               value={strategy}
               onChange={(e) => onStrategyChange(e.target.value as StrategyName)}
-              className="w-full appearance-none rounded-md border border-[#1F2028] bg-[#09090B] pl-3 pr-8 py-2 text-[13px] font-medium text-[#F4F4F5] focus:border-[#6366F1] focus:outline-none cursor-pointer"
+              className="w-full appearance-none rounded-lg border border-[#2C3142] bg-[#111318] pl-3.5 pr-9 py-2.5 text-[13px] font-medium text-[#F8FAFC] focus:border-[#818CF8] focus:outline-none cursor-pointer"
             >
               {STRATEGIES.map((s) => (
-                <option key={s.id} value={s.id} className="bg-[#0F1014]">
+                <option key={s.id} value={s.id} className="bg-[#161922]">
                   {s.label}
                 </option>
               ))}
             </select>
-            <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-[#5E606E]" />
+            <ChevronDown className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#8E96AB]" />
           </div>
 
-          <p className="text-[12px] leading-relaxed text-[#8B8D98]">
+          <p className="text-[12px] leading-relaxed text-[#9CA3B8]">
             {activeMeta.description}
           </p>
         </div>
 
-        <div className="border-t border-[#1F2028]" />
+        <div className="border-t border-[#252936]" />
 
         {/* Dynamic Strategy Settings */}
         <div>{renderSettings()}</div>
       </div>
 
-      {/* Pinned Monospace Metrics Footer */}
-      <div className="shrink-0 border-t border-[#1F2028] bg-[#0B0C10] px-4 py-3">
-        <div className="flex items-center justify-between mb-2">
-          <span className="text-[10px] font-mono uppercase tracking-wider text-[#5E606E]">
-            Metrics
+      {/* Pinned Metrics Footer */}
+      <div className="shrink-0 border-t border-[#252936] bg-[#13161E] px-5 py-4">
+        <div className="flex items-center justify-between mb-2.5">
+          <span className="text-[11px] font-semibold uppercase tracking-wider text-[#8E96AB]">
+            Chunk Summary
           </span>
           {loading && (
-            <span className="text-[10px] font-mono text-[#6366F1]">
+            <span className="text-[11px] font-mono text-[#818CF8]">
               computing...
             </span>
           )}
         </div>
 
-        <div className="grid grid-cols-2 gap-x-4 gap-y-1.5 font-mono text-[11px]">
+        <div className="grid grid-cols-2 gap-2">
           <MetricRow
             label="Total Chunks"
             value={metrics ? String(metrics.total_chunks) : "—"}
@@ -685,7 +685,7 @@ export function Sidebar({
             value={metrics ? metrics.total_tokens.toLocaleString() : "—"}
           />
           <MetricRow
-            label="Avg Chunk Size"
+            label="Avg Size"
             value={metrics ? `${metrics.avg_chunk_size} tok` : "—"}
           />
           <MetricRow
@@ -712,9 +712,11 @@ export function Sidebar({
 
 function MetricRow({ label, value }: { label: string; value: string }) {
   return (
-    <div className="flex flex-col">
-      <span className="text-[10px] text-[#5E606E]">{label}</span>
-      <span className="text-[#F4F4F5] tabular-nums">{value}</span>
+    <div className="flex flex-col rounded-lg border border-[#242836] bg-[#181B25] px-3 py-2">
+      <span className="text-[11px] text-[#8E96AB]">{label}</span>
+      <span className="mt-0.5 font-mono text-[13px] font-medium text-[#F1F3F7] tabular-nums">
+        {value}
+      </span>
     </div>
   );
 }

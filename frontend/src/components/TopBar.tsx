@@ -32,25 +32,25 @@ export function TopBar({
   const backendReachable = health !== null;
 
   return (
-    <header className="h-[52px] shrink-0 border-b border-[#1F2028] bg-[#0F1014] px-4 flex items-center justify-between gap-4 select-none">
+    <header className="h-[56px] shrink-0 border-b border-[#252936] bg-[#161922] px-5 flex items-center justify-between gap-4 select-none">
       {/* Left: Brand + Active document pill */}
       <div className="flex items-center gap-3 min-w-0">
-        <div className="flex items-center gap-2">
-          <span className="h-2 w-2 rounded-full bg-[#6366F1]" />
-          <span className="text-[14px] font-semibold tracking-tight text-[#F4F4F5]">
-            ChunkLens
+        <div className="flex items-center gap-2.5">
+          <span className="h-2.5 w-2.5 rounded-full bg-[#818CF8] shadow-[0_0_8px_rgba(129,140,248,0.6)]" />
+          <span className="text-[16px] font-semibold tracking-tight text-[#F8FAFC]">
+            chunx
           </span>
         </div>
 
-        <span className="text-[#1F2028]">/</span>
+        <span className="text-[#3A4054]">/</span>
 
         {doc ? (
-          <div className="flex items-center gap-2 min-w-0">
-            <div className="flex items-center gap-1.5 rounded-md border border-[#1F2028] bg-[#09090B] px-2.5 py-1 text-[12px] font-mono text-[#8B8D98] truncate max-w-[320px]">
-              <FileText className="h-3.5 w-3.5 shrink-0 text-[#5E606E]" />
-              <span className="truncate text-[#F4F4F5]">{doc.filename}</span>
-              <span className="text-[#5E606E]">·</span>
-              <span className="shrink-0">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div className="flex items-center gap-2 rounded-lg border border-[#282D3B] bg-[#111318] px-3 py-1.5 text-[12px] font-mono text-[#9CA3B8] truncate max-w-[340px]">
+              <FileText className="h-3.5 w-3.5 shrink-0 text-[#818CF8]" />
+              <span className="truncate text-[#F1F3F7]">{doc.filename}</span>
+              <span className="text-[#4B5268]">·</span>
+              <span className="shrink-0 text-[#B4BAC8]">
                 {doc.page_count} {doc.page_count === 1 ? "page" : "pages"}
               </span>
             </div>
@@ -59,14 +59,14 @@ export function TopBar({
               <button
                 type="button"
                 onClick={onUseSample}
-                className="text-[12px] text-[#8B8D98] hover:text-[#F4F4F5] underline underline-offset-4 decoration-[#1F2028] hover:decoration-[#6366F1] transition-colors shrink-0"
+                className="text-[12px] text-[#9CA3B8] hover:text-[#F8FAFC] underline underline-offset-4 decoration-[#3A4054] hover:decoration-[#818CF8] transition-colors shrink-0"
               >
                 Use sample
               </button>
             )}
           </div>
         ) : (
-          <span className="text-[12px] font-mono text-[#5E606E]">
+          <span className="text-[12px] font-mono text-[#8890A4]">
             Loading document...
           </span>
         )}
@@ -74,14 +74,14 @@ export function TopBar({
 
       {/* Right: Model status + Upload PDF button */}
       <div className="flex items-center gap-4 shrink-0">
-        <div className="hidden sm:flex items-center gap-2 text-[11px] font-mono text-[#8B8D98]">
+        <div className="hidden sm:flex items-center gap-2 rounded-full border border-[#252936] bg-[#111318] px-3 py-1 text-[11px] font-mono text-[#B4BAC8]">
           <span
-            className={`h-1.5 w-1.5 rounded-full ${
+            className={`h-2 w-2 rounded-full ${
               !backendReachable
-                ? "bg-amber-500/80 animate-pulse"
+                ? "bg-amber-400 animate-pulse"
                 : modelReady
                 ? "bg-emerald-400"
-                : "bg-[#6366F1] animate-pulse"
+                : "bg-[#818CF8] animate-pulse"
             }`}
           />
           <span>
@@ -105,10 +105,10 @@ export function TopBar({
           type="button"
           disabled={uploading}
           onClick={() => fileInputRef.current?.click()}
-          className="inline-flex items-center gap-1.5 rounded-md border border-[#1F2028] bg-[#161820] hover:border-[#6366F1]/70 hover:bg-[#6366F1]/10 px-3 py-1.5 text-[12px] font-medium text-[#F4F4F5] transition-colors disabled:opacity-50"
+          className="inline-flex items-center gap-2 rounded-lg border border-[#32384A] bg-[#1E2230] hover:border-[#818CF8]/70 hover:bg-[#818CF8]/15 px-3.5 py-1.5 text-[12px] font-medium text-[#F8FAFC] transition-colors disabled:opacity-50"
         >
-          <Upload className="h-3.5 w-3.5 text-[#6366F1]" />
-          <span>{uploading ? "Parsing..." : "Upload PDF"}</span>
+          <Upload className="h-3.5 w-3.5 text-[#818CF8]" />
+          <span>{uploading ? "Parsing..." : "Upload File"}</span>
         </button>
       </div>
     </header>

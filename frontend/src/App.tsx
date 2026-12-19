@@ -187,7 +187,7 @@ export default function App() {
   }, []);
 
   return (
-    <div className="h-screen w-screen overflow-hidden bg-[#09090B] text-[#F4F4F5] flex flex-col">
+    <div className="h-screen w-screen overflow-hidden bg-[#111318] text-[#F1F3F7] flex flex-col">
       <TopBar
         doc={doc}
         health={health}
@@ -210,6 +210,7 @@ export default function App() {
 
         <ReadingCanvas
           chunks={chunks}
+          metrics={metrics}
           strategy={strategy}
           loading={loading}
           error={error}

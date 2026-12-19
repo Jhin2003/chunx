@@ -33,10 +33,10 @@ export function SliderInput({
   };
 
   return (
-    <div className="space-y-1.5">
+    <div className="space-y-2">
       <div className="flex items-center justify-between gap-2">
-        <label className="text-[12px] text-[#8B8D98]">{label}</label>
-        <div className="flex items-center gap-1">
+        <label className="text-[13px] text-[#C4CAD8]">{label}</label>
+        <div className="flex items-center gap-1.5">
           <input
             type="number"
             value={clamped}
@@ -44,10 +44,10 @@ export function SliderInput({
             max={safeMax}
             step={step}
             onChange={handleNumberChange}
-            className="w-[68px] rounded border border-[#1F2028] bg-[#09090B] px-1.5 py-0.5 text-right font-mono text-[11px] text-[#F4F4F5] focus:border-[#6366F1] focus:outline-none"
+            className="w-[72px] rounded-md border border-[#2C3142] bg-[#111318] px-2 py-1 text-right font-mono text-[12px] text-[#F1F3F7] focus:border-[#818CF8] focus:outline-none"
           />
           {suffix && (
-            <span className="font-mono text-[10px] text-[#5E606E] min-w-[26px]">
+            <span className="font-mono text-[11px] text-[#8E96AB] min-w-[28px]">
               {suffix}
             </span>
           )}
@@ -63,7 +63,7 @@ export function SliderInput({
         className="w-full"
       />
       {hint && (
-        <p className="font-mono text-[10px] text-[#5E606E] leading-tight">
+        <p className="text-[11px] text-[#8E96AB] leading-snug">
           {hint}
         </p>
       )}
@@ -90,9 +90,9 @@ export function PillToggle<T extends string>({
   onChange,
 }: PillToggleProps<T>) {
   return (
-    <div className="space-y-1.5">
-      <div className="text-[12px] text-[#8B8D98]">{label}</div>
-      <div className="grid grid-flow-col auto-cols-fr gap-1 rounded-md border border-[#1F2028] bg-[#09090B] p-0.5">
+    <div className="space-y-2">
+      <div className="text-[13px] text-[#C4CAD8]">{label}</div>
+      <div className="grid grid-flow-col auto-cols-fr gap-1 rounded-lg border border-[#282D3B] bg-[#111318] p-1">
         {options.map((opt) => {
           const active = opt.value === value;
           return (
@@ -100,10 +100,10 @@ export function PillToggle<T extends string>({
               key={opt.value}
               type="button"
               onClick={() => onChange(opt.value)}
-              className={`rounded px-2 py-1 text-[11px] font-mono transition-colors ${
+              className={`rounded-md px-2 py-1.5 text-[12px] font-mono transition-colors ${
                 active
-                  ? "bg-[#6366F1]/15 text-[#F4F4F5] border border-[#6366F1]/50"
-                  : "text-[#8B8D98] hover:text-[#F4F4F5] border border-transparent"
+                  ? "bg-[#818CF8]/20 text-[#F8FAFC] border border-[#818CF8]/50 font-medium"
+                  : "text-[#9CA3B8] hover:text-[#F1F3F7] border border-transparent"
               }`}
             >
               {opt.label}
@@ -126,21 +126,21 @@ export function SwitchRow({ label, checked, onChange }: SwitchRowProps) {
     <button
       type="button"
       onClick={() => onChange(!checked)}
-      className="w-full flex items-center justify-between gap-2 py-0.5 text-left group"
+      className="w-full flex items-center justify-between gap-3 py-1 text-left group"
     >
-      <span className="text-[12px] text-[#8B8D98] group-hover:text-[#F4F4F5] transition-colors">
+      <span className="text-[13px] text-[#C4CAD8] group-hover:text-[#F8FAFC] transition-colors">
         {label}
       </span>
       <span
-        className={`relative inline-flex h-4 w-7 shrink-0 items-center rounded-full border transition-colors ${
+        className={`relative inline-flex h-5 w-9 shrink-0 items-center rounded-full border transition-colors ${
           checked
-            ? "bg-[#6366F1]/25 border-[#6366F1]"
-            : "bg-[#09090B] border-[#1F2028]"
+            ? "bg-[#818CF8]/30 border-[#818CF8]"
+            : "bg-[#111318] border-[#2E3445]"
         }`}
       >
         <span
-          className={`inline-block h-2.5 w-2.5 rounded-full transition-transform ${
-            checked ? "translate-x-3.5 bg-[#6366F1]" : "translate-x-0.5 bg-[#5E606E]"
+          className={`inline-block h-3.5 w-3.5 rounded-full transition-transform ${
+            checked ? "translate-x-4 bg-[#818CF8]" : "translate-x-0.5 bg-[#7E869B]"
           }`}
         />
       </span>
@@ -189,47 +189,47 @@ export function SeparatorChips({ separators, onChange }: SeparatorChipsProps) {
 
   return (
     <div className="space-y-2">
-      <div className="text-[12px] text-[#8B8D98]">Separator Hierarchy</div>
-      <div className="space-y-1">
+      <div className="text-[13px] text-[#C4CAD8]">Separator Hierarchy</div>
+      <div className="space-y-1.5">
         {separators.map((sep, idx) => (
           <div
             key={`${sep}-${idx}`}
-            className="flex items-center justify-between gap-1.5 rounded border border-[#1F2028] bg-[#09090B] px-2 py-1"
+            className="flex items-center justify-between gap-1.5 rounded-md border border-[#282D3B] bg-[#111318] px-2.5 py-1.5"
           >
             <div className="flex items-center gap-2 min-w-0">
-              <span className="font-mono text-[10px] text-[#5E606E]">
+              <span className="font-mono text-[11px] text-[#8E96AB]">
                 {idx + 1}.
               </span>
-              <code className="font-mono text-[11px] text-[#F4F4F5] truncate">
+              <code className="font-mono text-[12px] text-[#F1F3F7] truncate">
                 {formatSepDisplay(sep)}
               </code>
             </div>
-            <div className="flex items-center gap-0.5 shrink-0">
+            <div className="flex items-center gap-1 shrink-0">
               <button
                 type="button"
                 disabled={idx === 0}
                 onClick={() => move(idx, -1)}
-                className="p-0.5 text-[#5E606E] hover:text-[#F4F4F5] disabled:opacity-30"
+                className="p-0.5 text-[#8E96AB] hover:text-[#F8FAFC] disabled:opacity-30"
                 title="Move up"
               >
-                <ArrowUp className="h-3 w-3" />
+                <ArrowUp className="h-3.5 w-3.5" />
               </button>
               <button
                 type="button"
                 disabled={idx === separators.length - 1}
                 onClick={() => move(idx, 1)}
-                className="p-0.5 text-[#5E606E] hover:text-[#F4F4F5] disabled:opacity-30"
+                className="p-0.5 text-[#8E96AB] hover:text-[#F8FAFC] disabled:opacity-30"
                 title="Move down"
               >
-                <ArrowDown className="h-3 w-3" />
+                <ArrowDown className="h-3.5 w-3.5" />
               </button>
               <button
                 type="button"
                 onClick={() => removeAt(idx)}
-                className="p-0.5 text-[#5E606E] hover:text-rose-400"
+                className="p-0.5 text-[#8E96AB] hover:text-rose-400"
                 title="Remove"
               >
-                <X className="h-3 w-3" />
+                <X className="h-3.5 w-3.5" />
               </button>
             </div>
           </div>
@@ -248,15 +248,15 @@ export function SeparatorChips({ separators, onChange }: SeparatorChipsProps) {
             }
           }}
           placeholder="Add e.g. \n, ; , ---"
-          className="flex-1 rounded border border-[#1F2028] bg-[#09090B] px-2 py-1 font-mono text-[11px] text-[#F4F4F5] placeholder:text-[#5E606E] focus:border-[#6366F1] focus:outline-none"
+          className="flex-1 rounded-md border border-[#282D3B] bg-[#111318] px-2.5 py-1.5 font-mono text-[12px] text-[#F1F3F7] placeholder:text-[#6E768A] focus:border-[#818CF8] focus:outline-none"
         />
         <button
           type="button"
           onClick={addSeparator}
-          className="inline-flex items-center gap-1 rounded border border-[#1F2028] bg-[#161820] hover:border-[#6366F1]/70 px-2 py-1 text-[11px] text-[#F4F4F5]"
+          className="inline-flex items-center gap-1 rounded-md border border-[#32384A] bg-[#1E2230] hover:border-[#818CF8]/70 px-2.5 py-1.5 text-[12px] text-[#F1F3F7]"
           title="Add separator"
         >
-          <Plus className="h-3 w-3" />
+          <Plus className="h-3.5 w-3.5" />
         </button>
       </div>
     </div>
